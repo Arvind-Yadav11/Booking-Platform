@@ -1,0 +1,799 @@
+/* ==========================================================================
+   WAYFINDER COMPONENT STYLES (Pure CSS — Easy to read & reuse)
+   Uses tokens from src/app/globals.css.
+   Rules enforced:
+   - Yellow is a surface, never text. Text on yellow is always ink/900.
+   - Min 48x48px touch target on interactive controls (small btn = 40px).
+   - Allow +30% text length for French (flex wrapping, no fixed widths).
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. HEADER (64px high, brand/primary surface, ink/900 text)
+   -------------------------------------------------------------------------- */
+.wf-header {
+  min-height: 64px;
+  background-color: var(--brand-primary);
+  color: var(--text-primary);
+  border-bottom: 1px solid rgba(34, 36, 33, 0.08);
+}
+
+.wf-header__inner {
+  min-height: 64px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-5);
+  padding-block: var(--space-2);
+}
+
+.wf-header__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text-primary);
+  text-decoration: none;
+  min-height: 48px;
+}
+
+.wf-header__nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.wf-header__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding-inline: var(--space-3);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 150ms ease;
+}
+
+.wf-header__link:hover {
+  background-color: var(--brand-primary-hover);
+}
+
+.wf-header__link:active {
+  background-color: var(--brand-primary-pressed);
+}
+
+/* --------------------------------------------------------------------------
+   2. BUTTON (.wf-btn)
+   Sizes: sm (40px) | md (48px, default) | lg (56px)
+   Variants: primary | secondary | tertiary | destructive | icon
+   -------------------------------------------------------------------------- */
+.wf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  border-radius: var(--radius-md);
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 700;
+  padding-inline: var(--space-5); /* 24px */
+  padding-block: var(--space-2);
+  min-height: 48px;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.wf-btn:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+/* Sizes */
+.wf-btn--sm {
+  min-height: 40px;
+  padding-inline: var(--space-4);
+}
+.wf-btn--md {
+  min-height: 48px;
+  padding-inline: var(--space-5);
+}
+.wf-btn--lg {
+  min-height: 56px;
+  padding-inline: var(--space-6);
+}
+
+/* Variants */
+.wf-btn--primary {
+  background-color: var(--brand-primary);
+  color: var(--text-primary);
+}
+.wf-btn--primary:hover:not(:disabled) {
+  background-color: var(--brand-primary-hover);
+}
+.wf-btn--primary:active:not(:disabled) {
+  background-color: var(--brand-primary-pressed);
+}
+
+.wf-btn--secondary {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+.wf-btn--secondary:hover:not(:disabled) {
+  background-color: var(--bg-subtle);
+}
+.wf-btn--secondary:active:not(:disabled) {
+  background-color: var(--ink-200);
+}
+
+.wf-btn--tertiary {
+  background-color: transparent;
+  color: var(--text-link);
+  padding-inline: var(--space-3);
+}
+.wf-btn--tertiary:hover:not(:disabled),
+.wf-btn--tertiary:active:not(:disabled) {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.wf-btn--destructive {
+  background-color: var(--error);
+  color: var(--text-inverse);
+}
+.wf-btn--destructive:hover:not(:disabled) {
+  background-color: color-mix(in srgb, var(--error) 90%, var(--ink-900));
+}
+.wf-btn--destructive:active:not(:disabled) {
+  background-color: color-mix(in srgb, var(--error) 80%, var(--ink-900));
+}
+
+.wf-btn--icon {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-default);
+  padding: 0;
+  width: 48px;
+  min-height: 48px;
+}
+.wf-btn--icon.wf-btn--sm {
+  width: 40px;
+  min-height: 40px;
+}
+.wf-btn--icon.wf-btn--lg {
+  width: 56px;
+  min-height: 56px;
+}
+.wf-btn--icon:hover:not(:disabled) {
+  background-color: var(--bg-subtle);
+}
+.wf-btn--icon:active:not(:disabled) {
+  background-color: var(--ink-200);
+}
+
+/* Disabled & Loading (all variants) */
+.wf-btn:disabled,
+.wf-btn[aria-disabled="true"] {
+  background-color: var(--ink-200);
+  border-color: transparent;
+  color: var(--text-disabled);
+  cursor: not-allowed;
+  text-decoration: none;
+}
+
+.wf-btn--loading {
+  position: relative;
+  cursor: progress;
+}
+.wf-btn__label--hidden {
+  visibility: hidden;
+}
+.wf-btn__spinner {
+  position: absolute;
+  inset: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* --------------------------------------------------------------------------
+   3. FORM FIELDS (.wf-field, .wf-control)
+   48px control height, radius md, 1px border/default.
+   Focused: 1px border + 1px inner shadow ring (zero layout shift).
+   -------------------------------------------------------------------------- */
+.wf-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  width: 100%;
+}
+
+.wf-field__label {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1);
+  color: var(--text-primary);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+}
+
+.wf-field__required {
+  color: var(--error);
+}
+
+.wf-control-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.wf-control-icon {
+  position: absolute;
+  left: var(--space-3);
+  color: var(--text-secondary);
+  pointer-events: none;
+  display: inline-flex;
+}
+
+.wf-control-prefix {
+  position: absolute;
+  left: var(--space-3);
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.wf-control {
+  width: 100%;
+  min-height: 48px;
+  padding: 11px var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-default);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 24px;
+  transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+
+.wf-control--with-icon {
+  padding-left: 42px;
+}
+
+.wf-control--with-prefix {
+  padding-left: 56px;
+}
+
+.wf-control--textarea {
+  min-height: 112px;
+  resize: vertical;
+}
+
+.wf-control::placeholder {
+  color: var(--text-secondary);
+}
+
+.wf-control:hover:not(:disabled) {
+  border-color: var(--ink-300);
+}
+
+.wf-control:focus {
+  outline: none;
+  border-color: var(--border-focus);
+  box-shadow: inset 0 0 0 1px var(--border-focus);
+}
+
+.wf-control[aria-invalid="true"] {
+  border-color: var(--error);
+}
+.wf-control[aria-invalid="true"]:focus {
+  border-color: var(--error);
+  box-shadow: inset 0 0 0 1px var(--error);
+}
+
+.wf-control:disabled {
+  background-color: var(--bg-subtle);
+  color: var(--text-disabled);
+  cursor: not-allowed;
+}
+
+.wf-field__helper {
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.wf-field__error {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  color: var(--error);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   4. CHECKBOX, RADIO & SWITCH (24px visual control, 48px hit-area label)
+   Checked = ink/900 fill with yellow/400 accent
+   -------------------------------------------------------------------------- */
+.wf-choice-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 48px;
+  cursor: pointer;
+  color: var(--text-primary);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.wf-choice-label--disabled {
+  color: var(--text-disabled);
+  cursor: not-allowed;
+}
+
+.wf-choice-input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.wf-choice-box {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--border-strong);
+  background-color: var(--bg-surface);
+  color: var(--brand-primary);
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.wf-choice-box--checkbox {
+  border-radius: 6px;
+}
+.wf-choice-box--radio {
+  border-radius: var(--radius-full);
+}
+
+.wf-choice-input:checked + .wf-choice-box {
+  background-color: var(--ink-900);
+  border-color: var(--ink-900);
+}
+
+.wf-choice-input:focus-visible + .wf-choice-box,
+.wf-choice-input:focus-visible + .wf-switch-track {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+.wf-choice-input:disabled + .wf-choice-box {
+  background-color: var(--ink-200);
+  border-color: var(--ink-300);
+  color: var(--ink-300);
+}
+
+.wf-radio-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-full);
+  background-color: var(--brand-primary);
+}
+
+/* Switch */
+.wf-switch-track {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  flex-shrink: 0;
+  border-radius: var(--radius-full);
+  border: 1.5px solid var(--border-strong);
+  background-color: var(--bg-subtle);
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.wf-switch-knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 17px;
+  height: 17px;
+  border-radius: var(--radius-full);
+  background-color: var(--ink-900);
+  transition: transform 150ms ease, background-color 150ms ease;
+}
+
+.wf-choice-input:checked + .wf-switch-track {
+  background-color: var(--ink-900);
+  border-color: var(--ink-900);
+}
+
+.wf-choice-input:checked + .wf-switch-track .wf-switch-knob {
+  transform: translateX(20px);
+  background-color: var(--brand-primary);
+}
+
+/* --------------------------------------------------------------------------
+   5. TRAVELLER STEPPER (2x 48px icon buttons + centered Body-Bold count)
+   -------------------------------------------------------------------------- */
+.wf-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.wf-stepper__value {
+  min-width: 32px;
+  text-align: center;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* --------------------------------------------------------------------------
+   6. HOTEL SEARCH WIDGET (.wf-search)
+   Desktop: horizontal up to 1200px, white card, shadow/2, radius/lg.
+   Mobile: stacked, 358px/full-width, full-width Search button.
+   -------------------------------------------------------------------------- */
+.wf-search {
+  width: 100%;
+  max-width: 358px;
+  background-color: var(--bg-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-2);
+  border: 1px solid var(--border-default);
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.wf-search__fields {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-2);
+}
+
+.wf-search__cell {
+  min-height: 48px;
+  background-color: var(--bg-subtle);
+  border-radius: var(--radius-md);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid transparent;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  text-align: left;
+  width: 100%;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.wf-search__cell:focus-within {
+  background-color: var(--bg-surface);
+  border-color: var(--border-focus);
+  box-shadow: inset 0 0 0 1px var(--border-focus);
+}
+
+.wf-search__cell-body {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.wf-search__label {
+  color: var(--text-secondary);
+  /* Labels wrap safely for French (+30%) */
+}
+
+.wf-search__input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+}
+
+.wf-search__input:focus {
+  outline: none;
+}
+
+.wf-search__input::placeholder {
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+
+.wf-search__submit {
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .wf-search {
+    max-width: 1200px;
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .wf-search__fields {
+    flex: 1;
+    grid-template-columns: 1.4fr 1.2fr 1.2fr;
+  }
+
+  .wf-search__submit {
+    width: auto;
+    flex-shrink: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   7. BADGE, REVIEW SCORE CHIP & STAR RATING
+   Badge: height 24px, radius full, Small-Bold
+   -------------------------------------------------------------------------- */
+.wf-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 24px;
+  padding: 2px var(--space-3);
+  border-radius: var(--radius-full);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.wf-badge--loyalty {
+  background-color: var(--yellow-100);
+  color: var(--ink-900);
+}
+.wf-badge--free-cancellation {
+  background-color: var(--success-bg);
+  color: var(--success);
+}
+.wf-badge--deal {
+  background-color: var(--yellow-400);
+  color: var(--ink-900);
+}
+.wf-badge--info {
+  background-color: var(--info-bg);
+  color: var(--info);
+}
+.wf-badge--error {
+  background-color: var(--error-bg);
+  color: var(--error);
+}
+.wf-badge--neutral {
+  background-color: var(--ink-100);
+  color: var(--ink-900);
+}
+.wf-badge--new {
+  background-color: var(--ink-900);
+  color: var(--white);
+}
+
+.wf-score-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.wf-score-chip__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-sm);
+  background-color: var(--ink-900);
+  color: var(--white);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+}
+
+.wf-score-chip__label {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.wf-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--ink-900);
+}
+
+/* --------------------------------------------------------------------------
+   8. ALERT (Banner & Toast)
+   1px status border, tinted bg, text ALWAYS ink/900, 48x48 close hit area
+   -------------------------------------------------------------------------- */
+.wf-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  padding: var(--space-3) var(--space-4);
+  color: var(--ink-900);
+}
+
+.wf-alert--banner {
+  width: 100%;
+}
+
+.wf-alert--toast {
+  width: 100%;
+  max-width: 358px;
+  box-shadow: var(--shadow-3);
+}
+
+@media (min-width: 768px) {
+  .wf-alert--toast {
+    max-width: 400px;
+  }
+}
+
+.wf-alert--success {
+  background-color: var(--success-bg);
+  border-color: var(--success);
+}
+.wf-alert--success .wf-alert__icon {
+  color: var(--success);
+}
+
+.wf-alert--error {
+  background-color: var(--error-bg);
+  border-color: var(--error);
+}
+.wf-alert--error .wf-alert__icon {
+  color: var(--error);
+}
+
+.wf-alert--warning {
+  background-color: var(--warning-bg);
+  border-color: var(--warning-border);
+}
+.wf-alert--warning .wf-alert__icon {
+  color: var(--warning-text);
+}
+
+.wf-alert--info {
+  background-color: var(--info-bg);
+  border-color: var(--info);
+}
+.wf-alert--info .wf-alert__icon {
+  color: var(--info);
+}
+
+.wf-alert__icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+  display: inline-flex;
+}
+
+.wf-alert__body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.wf-alert__action {
+  align-self: flex-start;
+  color: var(--text-link);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  margin-top: var(--space-1);
+}
+
+.wf-alert__close {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  margin: -10px -12px -10px 0;
+  border: none;
+  background: transparent;
+  color: var(--ink-900);
+  border-radius: var(--radius-md);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.wf-alert__close:hover {
+  background-color: rgba(34, 36, 33, 0.06);
+}
+
+.wf-alert__close:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   9. CARD SURFACE (Places to start / content cards)
+   -------------------------------------------------------------------------- */
+.wf-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-1);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+
+/* --------------------------------------------------------------------------
+   10. SKELETON LOADER (.wf-skeleton)
+   Uses warm ink/100 + ink/200 shimmer matching the paper surface.
+   -------------------------------------------------------------------------- */
+@keyframes wf-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.wf-skeleton {
+  display: block;
+  background-color: var(--bg-subtle);
+  background-image: linear-gradient(
+    90deg,
+    var(--bg-subtle) 25%,
+    var(--ink-200) 50%,
+    var(--bg-subtle) 75%
+  );
+  background-size: 200% 100%;
+  animation: wf-shimmer 1.6s ease-in-out infinite;
+  border-radius: var(--radius-sm);
+}
+
+.wf-skeleton--sm {
+  border-radius: var(--radius-sm);
+}
+.wf-skeleton--md {
+  border-radius: var(--radius-md);
+}
+.wf-skeleton--lg {
+  border-radius: var(--radius-lg);
+}
+.wf-skeleton--full {
+  border-radius: var(--radius-full);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wf-skeleton {
+    animation: none;
+  }
+}
