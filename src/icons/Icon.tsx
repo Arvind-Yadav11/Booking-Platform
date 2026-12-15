@@ -2,6 +2,7 @@ import type { ComponentProps } from "react";
 import type { IconDefinition } from "@fortawesome/fontawesome-svg-core";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
+  faArrowLeft,
   faArrowRight,
   faBars,
   faBed,
@@ -47,7 +48,8 @@ import {
   faGift,
   faGlobe,
   faHeadset,
-  faArrowUp
+  faArrowUp,
+  faSuitcaseRolling,
 } from "@fortawesome/free-solid-svg-icons";
 import { 
   faXTwitter,
@@ -88,6 +90,7 @@ export const ICONS = {
   "chevron-down": faChevronDown,
   "chevron-up": faChevronUp,
   "chevron-right": faChevronRight,
+  "arrow-left": faArrowLeft,
   "arrow-right": faArrowRight,
   info: faCircleInfo,
   warning: faTriangleExclamation,
@@ -118,6 +121,7 @@ export const ICONS = {
   globe: faGlobe,
   headset: faHeadset,
   arrowup: faArrowUp,
+  suitcaserolling: faSuitcaseRolling,
 } satisfies Record<string, IconDefinition>;
 
 export type IconName = keyof typeof ICONS;
