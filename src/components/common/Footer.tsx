@@ -93,7 +93,7 @@ export function Footer() {
   const [currency, setCurrency] = useState<"USD" | "CAD">("USD");
 
   return (
-    <footer className="bg-white border-t border-[var(--border-default)] mt-auto">
+    <footer className="bg-white border-t border-[var(--border-default)] mt-auto overflow-x-hidden">
       {/* Main Footer Content */}
       <div className="max-w-[1440px] mx-auto px-4 md:px-8 py-12">
         {/* Top Section: Brand (left), GET THE APP + 24/7 SUPPORT (right), Action Row (below) */}
@@ -126,8 +126,8 @@ export function Footer() {
             <div className="flex flex-col sm:flex-row items-start gap-10 lg:gap-14 lg:pt-1">
               <AppStore
                 title="GET THE APP"
-                appleStoreUrl="https://apps.apple.com/app/traveldestination"
-                googlePlayUrl="https://play.google.com/store/apps/details?id=com.traveldestination"
+                appleStoreUrl="/"
+                googlePlayUrl="/"
               />
 
               {/* 24/7 Support Section */}
@@ -158,7 +158,7 @@ export function Footer() {
           {/* Action Row: Join Travel Rewards (left) + Back to top (right) */}
           <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
             <Link
-              href="/rewards"
+              href="/"
               className="inline-flex items-center justify-center gap-2 w-fit px-5 h-12 bg-[var(--brand-primary)] text-[var(--text-primary)] rounded-[var(--radius-md)] hover:bg-[var(--brand-primary-hover)] transition-colors focus:outline-2 focus:outline-offset-2 focus:outline-[var(--border-focus)]"
             >
               <Icon name="gift" size={20} />
@@ -177,9 +177,9 @@ export function Footer() {
         </div>
 
         {/* Navigation Links Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 py-12 border-b border-[var(--border-default)]">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 sm:gap-8 py-10 md:py-12 border-b border-[var(--border-default)]">
           {FOOTER_COLUMNS.map((column) => (
-            <div key={column.heading} className="flex flex-col gap-3">
+            <div key={column.heading} className="flex flex-col gap-3 min-w-0">
               <h3 className="t-body-bold text-[var(--text-primary)]">
                 {column.heading}
               </h3>
@@ -204,14 +204,15 @@ export function Footer() {
           {/* Language/Currency & Social Links Row */}
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             {/* Language & Currency Selectors */}
-            <div className="flex items-center gap-4">
+            <div className="flex flex-wrap items-center gap-3 w-full md:w-auto">
               {/* Language Selector */}
               <button
+                type="button"
                 onClick={() => setLanguage(language === "EN" ? "FR" : "EN")}
-                className="flex items-center gap-2 px-4 h-10 bg-white border border-[var(--border-default)] rounded-lg hover:border-[var(--border-strong)] transition-colors focus:outline-2 focus:outline-offset-2 focus:outline-[var(--border-focus)]"
+                className="inline-flex items-center gap-2 px-3.5 min-h-[40px] py-2 bg-white border border-[var(--border-default)] rounded-lg hover:border-[var(--border-strong)] transition-colors whitespace-nowrap shrink-0 focus:outline-2 focus:outline-offset-2 focus:outline-[var(--border-focus)]"
               >
                 <Icon name="globe" size={16} />
-                <span className="t-body">
+                <span className="t-body whitespace-nowrap">
                   {language === "EN" ? "English / Français" : "Français / English"}
                 </span>
                 <Icon name="chevron-down" size={16} />
@@ -219,28 +220,29 @@ export function Footer() {
 
               {/* Currency Selector */}
               <button
+                type="button"
                 onClick={() => setCurrency(currency === "USD" ? "CAD" : "USD")}
-                className="flex items-center gap-2 px-4 h-10 bg-white border border-[var(--border-default)] rounded-lg hover:border-[var(--border-strong)] transition-colors focus:outline-2 focus:outline-offset-2 focus:outline-[var(--border-focus)]"
+                className="inline-flex items-center gap-2 px-3.5 min-h-[40px] py-2 bg-white border border-[var(--border-default)] rounded-lg hover:border-[var(--border-strong)] transition-colors whitespace-nowrap shrink-0 focus:outline-2 focus:outline-offset-2 focus:outline-[var(--border-focus)]"
               >
                 <Icon name="dollarsign" size={16} />
-                <span className="t-body">{currency} $</span>
+                <span className="t-body whitespace-nowrap">{currency} $</span>
                 <Icon name="chevron-down" size={16} />
               </button>
             </div>
 
             {/* Social Links */}
-            <div className="flex items-center gap-4">
-              <span className="t-body-bold text-[var(--text-secondary)]">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4 w-full md:w-auto">
+              <span className="t-body-bold text-[var(--text-secondary)] whitespace-nowrap">
                 FOLLOW US
               </span>
-              <div className="flex items-center gap-3">
+              <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
                 {SOCIAL_LINKS.map((social) => (
                   <Link
                     key={social.label}
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-center w-10 h-10 bg-white border border-[var(--border-default)] rounded-full hover:border-[var(--border-strong)] hover:bg-[var(--bg-subtle)] transition-all focus:outline-2 focus:outline-offset-2 focus:outline-[var(--border-focus)]"
+                    className="flex items-center justify-center w-10 h-10 bg-white border border-[var(--border-default)] rounded-full hover:border-[var(--border-strong)] hover:bg-[var(--bg-subtle)] transition-all shrink-0 focus:outline-2 focus:outline-offset-2 focus:outline-[var(--border-focus)]"
                     aria-label={social.label}
                   >
                     <Icon name={social.icon} size={20} />
@@ -277,6 +279,18 @@ export function Footer() {
             </div>
           </div>
         </div>
+      </div>
+
+      {/* Desktop Footer Illustration */}
+      <div className="hidden lg:block w-full">
+        <Image
+          src="/Footer/Footer_Image.webp"
+          alt="footer-illustration"
+          width={1344}
+          height={756}
+          sizes="100vw"
+          className="w-full h-auto block"
+        />
       </div>
     </footer>
   );

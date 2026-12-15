@@ -1,9 +1,15 @@
 import { Navbar } from "@/components/common/Navbar";
 import { Hero } from "@/components/home/Hero";
+import { Explore } from "@/components/home/Explore";
 import { Footer } from "@/components/common/Footer";
+import {TopDestinations} from "@/components/home/TopDestination";
+import {UniqueProperties} from "@/components/home/UniqueProperty";
+import {SkiTrip} from "@/components/home/SkiTrip";
+import {FavouriteStay} from "@/components/home/FavouriteStay";
+import {WeekendDeals} from "@/components/home/WeekendDeals";
 
 /**
- * Home Page (/) — composes Navbar, Hero sections, and Footer.
+ * Home Page (/) — composes Navbar, Hero sections, Explore strip, and Footer.
  */
 export default function HomePage() {
   return (
@@ -11,6 +17,12 @@ export default function HomePage() {
       <Navbar />
       <main className="flex-1">
         <Hero />
+        <WeekendDeals />
+        <FavouriteStay />
+        <SkiTrip />
+        <UniqueProperties />
+        <TopDestinations />
+        <Explore />
       </main>
       <Footer />
     </div>

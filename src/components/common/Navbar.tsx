@@ -18,10 +18,10 @@ interface NavLinkItem {
 
 const NAV_LINKS: NavLinkItem[] = [
   { label: "Stays", href: "/stays" },
-  { label: "Trains", href: "/trains" },
-  { label: "Flights", href: "/flights" },
-  { label: "Packages", href: "/packages" },
-  { label: "Deals", href: "/deals", badge: "20%" },
+  { label: "Trains", href: "/" },
+  { label: "Flights", href: "/" },
+  { label: "Packages", href: "/" },
+  { label: "Deals", href: "/", badge: "20%" },
 ];
 
 /**
@@ -100,7 +100,7 @@ export function Navbar() {
 
               {/* Help */}
               <Link
-                href="/help"
+                href="/"
                 className="flex items-center gap-2 px-3 h-10 rounded-lg hover:bg-[var(--bg-subtle)] transition-colors focus:outline-2 focus:outline-offset-2 focus:outline-[var(--border-focus)]"
               >
                 <span className="t-body">Help</span>
@@ -143,7 +143,7 @@ export function Navbar() {
 
               return (
                 <Link
-                  key={item.href}
+                  key={item.label}
                   href={item.href}
                   className={
                     active
@@ -175,7 +175,7 @@ export function Navbar() {
 
                 return (
                   <Link
-                    key={item.href}
+                    key={item.label}
                     href={item.href}
                     onClick={() => setMobileOpen(false)}
                     className={`flex items-center justify-between px-4 h-12 rounded-lg transition-colors ${
@@ -212,7 +212,7 @@ export function Navbar() {
               </button>
 
               <Link
-                href="/help"
+                href="/"
                 onClick={() => setMobileOpen(false)}
                 className="flex items-center justify-between px-4 h-12 rounded-lg hover:bg-[var(--bg-subtle)] transition-colors"
               >
