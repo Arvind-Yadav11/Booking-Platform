@@ -50,6 +50,7 @@ import {
   faHeadset,
   faArrowUp,
   faSuitcaseRolling,
+  faCompass,
 } from "@fortawesome/free-solid-svg-icons";
 import { 
   faXTwitter,
@@ -122,6 +123,7 @@ export const ICONS = {
   headset: faHeadset,
   arrowup: faArrowUp,
   suitcaserolling: faSuitcaseRolling,
+  compass: faCompass,
 } satisfies Record<string, IconDefinition>;
 
 export type IconName = keyof typeof ICONS;

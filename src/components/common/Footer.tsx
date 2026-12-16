@@ -95,7 +95,7 @@ export function Footer() {
   return (
     <footer className="bg-white border-t border-[var(--border-default)] mt-auto overflow-x-hidden">
       {/* Main Footer Content */}
-      <div className="max-w-[1440px] mx-auto px-4 md:px-8 py-12">
+      <div className="max-w-[1200px] mx-auto px-4 md:px-8 min-[1200px]:px-0 py-10">
         {/* Top Section: Brand (left), GET THE APP + 24/7 SUPPORT (right), Action Row (below) */}
         <div className="pb-10 border-b border-[var(--border-default)]">
           <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-10">
@@ -126,8 +126,8 @@ export function Footer() {
             <div className="flex flex-col sm:flex-row items-start gap-10 lg:gap-14 lg:pt-1">
               <AppStore
                 title="GET THE APP"
-                appleStoreUrl="/"
-                googlePlayUrl="/"
+                appleStoreUrl="https://apps.apple.com/app/traveldestination"
+                googlePlayUrl="https://play.google.com/store/apps/details?id=com.traveldestination"
               />
 
               {/* 24/7 Support Section */}
@@ -177,7 +177,7 @@ export function Footer() {
         </div>
 
         {/* Navigation Links Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 sm:gap-8 py-10 md:py-12 border-b border-[var(--border-default)]">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 sm:gap-8 py-10 border-b border-[var(--border-default)]">
           {FOOTER_COLUMNS.map((column) => (
             <div key={column.heading} className="flex flex-col gap-3 min-w-0">
               <h3 className="t-body-bold text-[var(--text-primary)]">
