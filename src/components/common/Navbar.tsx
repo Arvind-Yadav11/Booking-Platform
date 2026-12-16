@@ -47,121 +47,115 @@ export function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-white shadow-sm">
-      {/* Top Bar */}
-      <div className="border-b border-[var(--border-default)]">
-        <div className="max-w-[1440px] mx-auto px-4 md:px-8">
-          <div className="flex items-center justify-between h-16 md:h-20">
-            {/* Logo */}
-            <Link 
-              href="/" 
-              className="flex items-center gap-2 focus:outline-2 focus:outline-offset-2 focus:outline-[var(--border-focus)]"
-            >
-              <Image
-                src="/svgIcons/Logo.svg"
-                alt="TravelDestination"
-                width={150}
-                height={40}
-                className="h-10 w-auto"
-                priority
-              />
-            </Link>
+    <header className="sticky top-0 z-40 bg-white border-b border-[var(--border-default)] shadow-sm md:py-2.5">
+      <div className="max-w-[1200px] mx-auto px-4 min-[1200px]:px-0">
+        {/* Top Bar */}
+        <div className="flex items-center justify-between h-16 md:h-[80px] md:border-b md:border-[var(--border-default)]">
+          {/* Logo */}
+          <Link
+            href="/"
+            className="flex items-center gap-2 focus:outline-2 focus:outline-offset-2 focus:outline-[var(--border-focus)]"
+          >
+            <Image
+              src="/svgIcons/Logo.svg"
+              alt="TravelDestination"
+              width={150}
+              height={40}
+              className="h-10 w-auto"
+              priority
+            />
+          </Link>
 
-            {/* Desktop Right Actions */}
-            <div className="hidden md:flex items-center gap-3">
-              {/* Country & Currency Selector */}
-              <div className="flex items-center gap-1.5 px-2 h-10 rounded-lg hover:bg-[var(--bg-subtle)] transition-colors">
-                <button
-                  type="button"
-                  onClick={toggleCurrency}
-                  className="inline-flex items-center gap-2 px-1.5 h-8 rounded focus:outline-2 focus:outline-offset-2 focus:outline-[var(--border-focus)]"
-                  aria-label={`Switch currency (current: ${currency})`}
-                >
-                  <Image
-                    src={currency === "CAD" ? "/svgIcons/canada-flag.svg" : "/svgIcons/us-flag.svg"}
-                    alt={currency === "CAD" ? "Canada" : "USA"}
-                    width={24}
-                    height={24}
-                    className="rounded-sm"
-                  />
-                  <Icon name="dollarsign" size={16} />
-                  <span className="t-body-bold">{currency}</span>
-                </button>
-                <span className="text-[var(--text-secondary)]">·</span>
-                <button
-                  type="button"
-                  onClick={toggleLocale}
-                  className="px-1.5 h-8 rounded t-body-bold focus:outline-2 focus:outline-offset-2 focus:outline-[var(--border-focus)]"
-                  aria-label={`Switch language (current: ${locale})`}
-                >
-                  {locale}
-                </button>
-              </div>
-
-              {/* Help */}
-              <Link
-                href="/"
-                className="flex items-center gap-2 px-3 h-10 rounded-lg hover:bg-[var(--bg-subtle)] transition-colors focus:outline-2 focus:outline-offset-2 focus:outline-[var(--border-focus)]"
+          {/* Desktop Right Actions */}
+          <div className="hidden md:flex items-center gap-3">
+            {/* Country & Currency Selector */}
+            <div className="flex items-center gap-1.5 px-2 h-10 rounded-lg hover:bg-[var(--bg-subtle)] transition-colors">
+              <button
+                type="button"
+                onClick={toggleCurrency}
+                className="inline-flex items-center gap-2 px-1.5 h-8 rounded focus:outline-2 focus:outline-offset-2 focus:outline-[var(--border-focus)]"
+                aria-label={`Switch currency (current: ${currency})`}
               >
-                <span className="t-body">Help</span>
-                <Icon name="circlequestion" size={20} />
-              </Link>
-
-              {/* Sign in */}
-              <Button variant="secondary" size="md">
-                Sign in
-              </Button>
-
-              {/* Join Free - Primary Yellow */}
-              <Button variant="primary" size="md">
-                Join Free
-              </Button>
+                <Image
+                  src={currency === "CAD" ? "/svgIcons/canada-flag.svg" : "/svgIcons/us-flag.svg"}
+                  alt={currency === "CAD" ? "Canada" : "USA"}
+                  width={24}
+                  height={24}
+                  className="rounded-sm"
+                />
+                <Icon name="dollarsign" size={16} />
+                <span className="t-body-bold">{currency}</span>
+              </button>
+              <span className="text-[var(--text-secondary)]">·</span>
+              <button
+                type="button"
+                onClick={toggleLocale}
+                className="px-1.5 h-8 rounded t-body-bold focus:outline-2 focus:outline-offset-2 focus:outline-[var(--border-focus)]"
+                aria-label={`Switch language (current: ${locale})`}
+              >
+                {locale}
+              </button>
             </div>
 
-            {/* Mobile Menu Button */}
-            <button
-              onClick={() => setMobileOpen(!mobileOpen)}
-              className="flex md:hidden items-center justify-center w-12 h-12 rounded-lg hover:bg-[var(--bg-subtle)] transition-colors focus:outline-2 focus:outline-offset-2 focus:outline-[var(--border-focus)]"
-              aria-expanded={mobileOpen}
-              aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            {/* Help */}
+            <Link
+              href="/"
+              className="flex items-center gap-2 px-3 h-10 rounded-lg hover:bg-[var(--bg-subtle)] transition-colors focus:outline-2 focus:outline-offset-2 focus:outline-[var(--border-focus)]"
             >
-              <Icon name={mobileOpen ? "close" : "menu"} size={24} />
-            </button>
+              <span className="t-body">Help</span>
+              <Icon name="circlequestion" size={20} />
+            </Link>
+
+            {/* Sign in */}
+            <Button variant="secondary" size="md">
+              Sign in
+            </Button>
+
+            {/* Join Free - Primary Yellow */}
+            <Button variant="primary" size="md">
+              Join Free
+            </Button>
           </div>
-        </div>
-      </div>
 
-      {/* Bottom Navigation Bar */}
-      <div className="bg-[var(--bg-page)] border-b border-[var(--border-default)]">
-        <div className="max-w-[1440px] mx-auto px-4 md:px-8">
-          <nav
-            className="hidden md:flex items-center gap-3 py-2.5"
-            aria-label="Primary navigation"
+          {/* Mobile Menu Button */}
+          <button
+            onClick={() => setMobileOpen(!mobileOpen)}
+            className="flex md:hidden items-center justify-center w-12 h-12 rounded-lg hover:bg-[var(--bg-subtle)] transition-colors focus:outline-2 focus:outline-offset-2 focus:outline-[var(--border-focus)]"
+            aria-expanded={mobileOpen}
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
           >
-            {NAV_LINKS.map((item) => {
-              const active = isActiveTab(item.href);
-
-              return (
-                <Link
-                  key={item.label}
-                  href={item.href}
-                  className={
-                    active
-                      ? "relative inline-flex items-center justify-center px-5 h-10 rounded-[var(--radius-full)] bg-gradient-to-b from-[var(--brand-primary)] to-[var(--brand-primary-hover)] border border-[var(--brand-primary-pressed)]/50 text-[var(--text-primary)] shadow-[var(--shadow-1)] transition-colors focus:outline-2 focus:outline-offset-2 focus:outline-[var(--border-focus)]"
-                      : "relative inline-flex items-center justify-center px-5 h-10 rounded-[4px] bg-white text-[var(--text-primary)] hover:bg-[var(--brand-tint)] transition-colors focus:outline-2 focus:outline-offset-2 focus:outline-[var(--border-focus)]"
-                  }
-                >
-                  <span className="t-body-bold">{item.label}</span>
-                  {item.badge && (
-                    <span className="absolute -top-2.5 -right-2 inline-flex items-center justify-center px-2 h-5 bg-[var(--brand-primary)] text-[var(--text-primary)] rounded-[var(--radius-full)] text-[12px] leading-none font-bold">
-                      {item.badge}
-                    </span>
-                  )}
-                </Link>
-              );
-            })}
-          </nav>
+            <Icon name={mobileOpen ? "close" : "menu"} size={24} />
+          </button>
         </div>
+
+        {/* Bottom Navigation Bar */}
+        <nav
+          className="hidden md:flex items-center gap-3 h-[60px] py-2.5"
+          aria-label="Primary navigation"
+        >
+          {NAV_LINKS.map((item) => {
+            const active = isActiveTab(item.href);
+
+            return (
+              <Link
+                key={item.label}
+                href={item.href}
+                className={
+                  active
+                    ? "relative inline-flex items-center justify-center px-5 h-10 rounded-[var(--radius-full)] bg-gradient-to-b from-[var(--brand-primary)] to-[var(--brand-primary-hover)] border border-[var(--brand-primary-pressed)]/50 text-[var(--text-primary)] shadow-[var(--shadow-1)] transition-colors focus:outline-2 focus:outline-offset-2 focus:outline-[var(--border-focus)]"
+                    : "relative inline-flex items-center justify-center px-5 h-10 rounded-[4px] bg-white text-[var(--text-primary)] hover:bg-[var(--brand-tint)] transition-colors focus:outline-2 focus:outline-offset-2 focus:outline-[var(--border-focus)]"
+                }
+              >
+                <span className="t-body-bold">{item.label}</span>
+                {item.badge && (
+                  <span className="absolute -top-2.5 -right-2 inline-flex items-center justify-center px-2 h-5 bg-[var(--brand-primary)] text-[var(--text-primary)] rounded-[var(--radius-full)] text-[12px] leading-none font-bold">
+                    {item.badge}
+                  </span>
+                )}
+              </Link>
+            );
+          })}
+        </nav>
       </div>
 
       {/* Mobile Menu */}
